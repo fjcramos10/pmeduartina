@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PME Duartina — Pesquisa Socioeconômica 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --blue: #1b4f72;
+    --mid: #2e86ab;
+    --accent: #f0c040;
+    --warm: #e8f4fd;
+    --light: #f7fafc;
+    --text: #1a2535;
+    --muted: #5a6a7e;
+    --border: #d0dce8;
+    --green: #27ae60;
+    --orange: #e67e22;
+    --red: #c0392b;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--mid) 100%);
+    color: white;
+    padding: 64px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    border: 2px solid rgba(240,192,64,0.18);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 30%;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.08);
+  }
+  .hero-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 16px; color: rgba(255,255,255,0.78);
+    max-width: 640px; line-height: 1.7;
+    margin-bottom: 36px;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px; padding: 16px 24px;
+    backdrop-filter: blur(8px);
+  }
+  .hero-stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--accent); line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px; color: rgba(255,255,255,0.65);
+    margin-top: 4px; letter-spacing: 0.5px;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .nav-inner {
+    display: flex; gap: 0;
+    overflow-x: auto;
+    padding: 0 32px;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 18px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--blue); }
+  .nav-btn.active {
+    color: var(--blue); font-weight: 600;
+    border-bottom-color: var(--mid);
+  }
+
+  /* SECTIONS */
+  .section {
+    display: none;
+    padding: 48px 0 64px;
+    animation: fadeIn 0.3s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION HEADER */
+  .section-header { margin-bottom: 40px; }
+  .section-header .eyebrow {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 8px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--navy); line-height: 1.2;
+  }
+  .section-header p {
+    color: var(--muted); margin-top: 8px;
+    max-width: 680px; font-size: 15px;
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* CARD */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 24px rgba(13,27,42,0.09); }
+  .card-title {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 16px;
+  }
+
+  /* METRIC CARDS */
+  .metric { text-align: center; }
+  .metric .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 700;
+    color: var(--navy); line-height: 1;
+  }
+  .metric .num.accent { color: var(--mid); }
+  .metric .num.green { color: var(--green); }
+  .metric .label {
+    font-size: 13px; color: var(--muted);
+    margin-top: 6px;
+  }
+  .metric .sublabel {
+    font-size: 11px; color: var(--border);
+    margin-top: 2px;
+  }
+
+  /* PROGRESS BARS */
+  .prog-list { display: flex; flex-direction: column; gap: 12px; }
+  .prog-item {}
+  .prog-header { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .prog-label { font-size: 13px; font-weight: 500; color: var(--text); }
+  .prog-pct { font-size: 13px; font-weight: 600; color: var(--blue); }
+  .prog-bar { height: 8px; background: var(--warm); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--mid), var(--blue)); transition: width 1s ease; }
+  .prog-fill.green { background: linear-gradient(90deg, #27ae60, #1e8449); }
+  .prog-fill.orange { background: linear-gradient(90deg, #e67e22, #d35400); }
+  .prog-fill.accent { background: linear-gradient(90deg, var(--accent), #d4a017); }
+
+  /* RATING BADGE */
+  .rating-grid { display: flex; flex-direction: column; gap: 10px; }
+  .rating-row { display: flex; align-items: center; gap: 12px; }
+  .rating-escola { font-size: 13px; font-weight: 500; min-width: 130px; color: var(--text); }
+  .rating-bar-wrap { flex: 1; height: 24px; background: var(--warm); border-radius: 6px; overflow: hidden; position: relative; }
+  .rating-bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
+  .rating-bar-fill span { font-size: 11px; font-weight: 700; color: white; }
+
+  /* INSIGHT BOX */
+  .insight {
+    background: linear-gradient(135deg, #fffbea, #fef9e7);
+    border: 1px solid #f0c040;
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 24px;
+  }
+  .insight .insight-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: #b8860b; margin-bottom: 6px;
+  }
+  .insight p { font-size: 14px; color: #4a3800; line-height: 1.65; }
+
+  .alert {
+    background: linear-gradient(135deg, #eafaf1, #e8f8f0);
+    border: 1px solid #27ae60;
+    border-left: 4px solid var(--green);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 24px;
+  }
+  .alert .alert-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: #1e8449; margin-bottom: 6px;
+  }
+  .alert p { font-size: 14px; color: #1a4a2e; line-height: 1.65; }
+
+  .warning {
+    background: linear-gradient(135deg, #fdf2f2, #fdecea);
+    border: 1px solid #e74c3c;
+    border-left: 4px solid var(--red);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 24px;
+  }
+  .warning .warning-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: #c0392b; margin-bottom: 6px;
+  }
+  .warning p { font-size: 14px; color: #4a1010; line-height: 1.65; }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th {
+    background: var(--navy); color: white;
+    padding: 10px 16px; text-align: left;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.8px; text-transform: uppercase;
+  }
+  .data-table th:first-child { border-radius: 8px 0 0 0; }
+  .data-table th:last-child { border-radius: 0 8px 0 0; }
+  .data-table td {
+    padding: 10px 16px; border-bottom: 1px solid var(--border);
+    color: var(--text); vertical-align: middle;
+  }
+  .data-table tr:nth-child(even) td { background: var(--warm); }
+  .data-table tr:hover td { background: #e8f1fa; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px; border-radius: 99px;
+    font-size: 11px; font-weight: 600;
+  }
+  .badge-green { background: #d5f5e3; color: #1e8449; }
+  .badge-blue { background: #d6eaf8; color: #1a5276; }
+  .badge-yellow { background: #fef9e7; color: #b7950b; }
+  .badge-red { background: #fdecea; color: #c0392b; }
+
+  /* CHART WRAPPER */
+  .chart-wrap { position: relative; height: 260px; }
+  .chart-wrap-lg { position: relative; height: 340px; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  /* TAG CLOUD */
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    padding: 5px 14px; border-radius: 99px;
+    font-size: 12px; font-weight: 500;
+    border: 1px solid;
+  }
+  .tag-lg { font-size: 15px; padding: 8px 18px; }
+  .tag-md { font-size: 13px; }
+  .tag-sm { font-size: 11px; }
+  .tag-blue { background: #d6eaf8; border-color: #aed6f1; color: #1a5276; }
+  .tag-navy { background: #d5d8dc; border-color: #aab7b8; color: var(--navy); }
+  .tag-orange { background: #fdebd0; border-color: #f5cba7; color: #784212; }
+
+  /* SPAN */
+  .full-span { grid-column: 1 / -1; }
+
+  /* CONCLUSION */
+  .conclusion-block {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white; border-radius: 20px;
+    padding: 48px; margin-top: 48px;
+    position: relative; overflow: hidden;
+  }
+  .conclusion-block::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(240,192,64,0.15);
+    pointer-events: none;
+  }
+  .conclusion-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .conclusion-block p {
+    font-size: 15px; line-height: 1.75;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 16px;
+  }
+  .conclusion-block p:last-child { margin-bottom: 0; }
+
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.45);
+    text-align: center; padding: 24px;
+    font-size: 12px; margin-top: 64px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-tag">Plano Municipal de Educação · Duartina/SP · 2026</div>
+    <h1>Pesquisa <span>Socioeconômica</span><br>com Famílias Escolares</h1>
+    <p>Análise consolidada das respostas coletadas em cinco unidades de ensino do município, abrangendo perfil socioeconômico familiar, avaliação da merenda escolar, infraestrutura, percepção do ensino e participação comunitária.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-n">329</div>
+        <div class="hero-stat-label">Famílias respondentes</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">5</div>
+        <div class="hero-stat-label">Escolas pesquisadas</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">42</div>
+        <div class="hero-stat-label">Perguntas por formulário</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-n">97%</div>
+        <div class="hero-stat-label">Satisfação com professores</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-tabs">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('socio')">Perfil Socioeconômico</button>
+    <button class="nav-btn" onclick="showSection('merenda')">Merenda Escolar</button>
+    <button class="nav-btn" onclick="showSection('infra')">Infraestrutura</button>
+    <button class="nav-btn" onclick="showSection('ensino')">Ensino & Avaliações</button>
+    <button class="nav-btn" onclick="showSection('participacao')">Participação</button>
+    <button class="nav-btn" onclick="showSection('insights')">Insights & Conclusões</button>
+  </div>
+</nav>
+
+<!-- ===================== SEÇÃO 1: SOCIOECONÔMICO ===================== -->
+<div id="socio" class="section active">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Eixo 1</div>
+      <h2>Perfil Socioeconômico das Famílias</h2>
+      <p>Caracterização do perfil das famílias respondentes quanto à moradia, renda, escolaridade e acesso a bens e serviços.</p>
+    </div>
+
+    <!-- KPIs -->
+    <div class="grid-4" style="margin-bottom:32px">
+      <div class="card metric">
+        <div class="num accent">329</div>
+        <div class="label">Total de respondentes</div>
+        <div class="sublabel">5 escolas</div>
+      </div>
+      <div class="card metric">
+        <div class="num">43%</div>
+        <div class="label">Moradia própria quitada</div>
+        <div class="sublabel">+ 19% financiada</div>
+      </div>
+      <div class="card metric">
+        <div class="num green">92%</div>
+        <div class="label">Acesso à internet</div>
+        <div class="sublabel">Maioria via banda larga</div>
+      </div>
+      <div class="card metric">
+        <div class="num">50%</div>
+        <div class="label">Ensino Médio completo</div>
+        <div class="sublabel">Escolaridade responsável</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+
+      <!-- Escolaridade -->
+      <div class="card">
+        <div class="card-title">Escolaridade do Responsável</div>
+        <div class="chart-wrap">
+          <canvas id="chartEscolaridade"></canvas>
+        </div>
+        <div class="insight">
+          <div class="insight-label">Observação</div>
+          <p>50% dos responsáveis têm Ensino Médio completo. Somando-se os que possuem formação superior (completa, incompleta ou pós-graduação), chega-se a 28% — índice relevante para uma cidade de pequeno porte. Ainda assim, 13% declararam Ensino Fundamental incompleto, sinalizando necessidade de programas de EJA.</p>
+        </div>
+      </div>
+
+      <!-- Moradia -->
+      <div class="card">
+        <div class="card-title">Situação de Moradia</div>
+        <div class="chart-wrap">
+          <canvas id="chartMoradia"></canvas>
+        </div>
+        <div class="insight">
+          <div class="insight-label">Observação</div>
+          <p>43% das famílias residem em imóvel próprio e quitado — base de estabilidade. Entretanto, 43% vivem em imóvel alugado ou cedido, indicando perfil de renda comprometida com habitação. Apenas 19% estão pagando financiamento.</p>
+        </div>
+      </div>
+
+      <!-- Acesso Internet -->
+      <div class="card">
+        <div class="card-title">Acesso à Internet</div>
+        <div class="chart-wrap" style="height:200px">
+          <canvas id="chartInternet"></canvas>
+        </div>
+        <div class="prog-list" style="margin-top:16px">
+          <div class="prog-item">
+            <div class="prog-header"><span class="prog-label">Banda Larga (WiFi)</span><span class="prog-pct">92%</span></div>
+            <div class="prog-bar"><div class="prog-fill green" style="width:92%"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-header"><span class="prog-label">Apenas Celular</span><span class="prog-pct">5%</span></div>
+            <div class="prog-bar"><div class="prog-fill orange" style="width:5%"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-header"><span class="prog-label">Sem acesso</span><span class="prog-pct">2%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:2%; background:#c0392b"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Veículos -->
+      <div class="card">
+        <div class="card-title">Situação de Veículos</div>
+        <div class="chart-wrap">
+          <canvas id="chartVeiculos"></canvas>
+        </div>
+        <div class="warning">
+          <div class="warning-label">Ponto de Atenção</div>
+          <p>23% das famílias não possuem veículo próprio. Isso reforça a relevância do transporte escolar como demanda prioritária, especialmente para famílias da zona rural (11% dos respondentes declararam residir em bairro rural).</p>
+        </div>
+      </div>
+
+      <!-- Respondentes por escola -->
+      <div class="card full-span">
+        <div class="card-title">Respondentes por Escola</div>
+        <div class="chart-wrap-lg">
+          <canvas id="chartEscolas"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bairros -->
+    <div class="card" style="margin-top:28px">
+      <div class="card-title">Distribuição por Bairro de Residência (top 10)</div>
+      <div class="prog-list">
+        <div class="prog-item"><div class="prog-header"><span class="prog-label">Centro</span><span class="prog-pct">71 resp. (22%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:65%"></div></div></div>
+        <div class="prog-item"><div class="prog-header"><span class="prog-label">NH José Sebastião Pupo</span><span class="prog-pct">70 resp. (21%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:64%"></div></div></div>
+        <div class="prog-item"><div class="prog-header"><span class="prog-label">Vila Duartina</span><span class="prog-pct">61 resp. (19%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:56%"></div></div></div>
+        <div class="prog-item"><div class="prog-header"><span class="prog-label">Bairro Rural</span><span class="prog-pct">37 resp. (11%)</span></div><div class="prog-bar"><div class="prog-fill orange" style="width:34%"></div></div></div>
+        <div class="prog-item"><div class="prog-header"><span class="prog-label">Planur</span><span class="prog-pct">19 resp. (6%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:17%"></div></div></div>
+        <div class="prog-item"><div class="prog-header"><span class="prog-label">Jardim Alves de Souza</span><span class="prog-pct">15 resp. (5%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:14%"></div></div></div>
+        <div class="prog-item"><div class="prog-header"><span class="prog-label">Parque São Paulo</span><span class="prog-pct">12 resp. (4%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:11%"></div></div></div>
+        <div class="prog-item"><div class="prog-header"><span class="prog-label">Jd. Santo Antônio</span><span class="prog-pct">11 resp. (3%)</span></div><div class="prog-bar"><div class="prog-fill" style="width:10%"></div></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== SEÇÃO 2: MERENDA ===================== -->
+<div id="merenda" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Eixo 2</div>
+      <h2>Merenda Escolar</h2>
+      <p>Avaliação das famílias sobre qualidade, variedade e preferências relacionadas à alimentação escolar.</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:32px">
+      <div class="card metric">
+        <div class="num green">90%</div>
+        <div class="label">Satisfação geral</div>
+        <div class="sublabel">Satisfeito ou Muito satisfeito</div>
+      </div>
+      <div class="card metric">
+        <div class="num accent">36%</div>
+        <div class="label">Muito satisfeitos</div>
+        <div class="sublabel">118 de 329</div>
+      </div>
+      <div class="card metric">
+        <div class="num">95%</div>
+        <div class="label">Laodiceia (melhor)</div>
+        <div class="sublabel">% de satisfação</div>
+      </div>
+      <div class="card metric">
+        <div class="num">85%</div>
+        <div class="label">Consolata (menor)</div>
+        <div class="sublabel">% de satisfação</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Satisfação Geral com a Merenda (todas as escolas)</div>
+        <div class="chart-wrap">
+          <canvas id="chartMerenda"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Satisfação com a Merenda por Escola (%)</div>
+        <div class="rating-grid" style="margin-top:12px">
+          <div class="rating-row">
+            <div class="rating-escola">Laodiceia</div>
+            <div class="rating-bar-wrap"><div class="rating-bar-fill" style="width:95%; background: linear-gradient(90deg,#27ae60,#1e8449)"><span>95%</span></div></div>
+          </div>
+          <div class="rating-row">
+            <div class="rating-escola">José Sabbag</div>
+            <div class="rating-bar-wrap"><div class="rating-bar-fill" style="width:89%; background: linear-gradient(90deg,#2e86ab,#1b4f72)"><span>89%</span></div></div>
+          </div>
+          <div class="rating-row">
+            <div class="rating-escola">João Solimeo</div>
+            <div class="rating-bar-wrap"><div class="rating-bar-fill" style="width:88%; background: linear-gradient(90deg,#2e86ab,#1b4f72)"><span>88%</span></div></div>
+          </div>
+          <div class="rating-row">
+            <div class="rating-escola">Odette Ranzani</div>
+            <div class="rating-bar-wrap"><div class="rating-bar-fill" style="width:87%; background: linear-gradient(90deg,#2e86ab,#1b4f72)"><span>87%</span></div></div>
+          </div>
+          <div class="rating-row">
+            <div class="rating-escola">Consolata</div>
+            <div class="rating-bar-wrap"><div class="rating-bar-fill" style="width:85%; background: linear-gradient(90deg,#e67e22,#d35400)"><span>85%</span></div></div>
+          </div>
+        </div>
+        <div class="insight">
+          <div class="insight-label">Detalhe</div>
+          <p>A CEMEI Laodiceia lidera a satisfação com a merenda (95%), seguida pelo José Sabbag (89%). A Consolata, apesar do menor índice, ainda sustenta 85% de aprovação — nível alto em termos absolutos.</p>
+        </div>
+      </div>
+
+      <div class="card full-span">
+        <div class="card-title">O Que os Filhos Mais Gostam na Merenda</div>
+        <div class="tag-cloud">
+          <span class="tag tag-blue tag-lg">🥩 Pratos com carne/frango</span>
+          <span class="tag tag-blue tag-lg">🥪 Lanches (pão de queijo, kibe, bolos)</span>
+          <span class="tag tag-blue tag-md">🍎 Frutas</span>
+          <span class="tag tag-navy tag-md">🍲 Sopas</span>
+          <span class="tag tag-navy tag-md">🧃 Sucos</span>
+          <span class="tag tag-navy tag-sm">🍚 Arroz com feijão</span>
+          <span class="tag tag-navy tag-sm">🌽 Vitaminas</span>
+          <span class="tag tag-orange tag-sm">🍝 Macarrão</span>
+        </div>
+        <div class="alert" style="margin-top:16px">
+          <div class="alert-label">Sugestões Recorrentes dos Pais</div>
+          <p>Itens frequentemente citados como sugestão de melhoria: mais variedade no cardápio, inclusão de gelatina e sobremesas, redução da frequência de sopas e macarrão. Algumas famílias sugeriram mais saladas e pratos com legumes variados.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SEÇÃO 3: INFRAESTRUTURA ===================== -->
+<div id="infra" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Eixo 3</div>
+      <h2>Infraestrutura Escolar</h2>
+      <p>Percepção das famílias sobre conservação do prédio e condições dos espaços físicos de cada escola.</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:32px">
+      <div class="card metric">
+        <div class="num green">96%</div>
+        <div class="label">Aprovação média geral</div>
+        <div class="sublabel">Bom ou Ótimo</div>
+      </div>
+      <div class="card metric">
+        <div class="num">98%</div>
+        <div class="label">Laodiceia (melhor)</div>
+        <div class="sublabel">Conservação do prédio</div>
+      </div>
+      <div class="card metric">
+        <div class="num accent">92%</div>
+        <div class="label">Consolata</div>
+        <div class="sublabel">Conservação do prédio</div>
+      </div>
+      <div class="card metric">
+        <div class="num">97%</div>
+        <div class="label">Odette Ranzani</div>
+        <div class="sublabel">Conservação do prédio</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card full-span">
+        <div class="card-title">Avaliação de Espaços por Escola — % Bom + Ótimo</div>
+        <div class="chart-wrap-lg">
+          <canvas id="chartInfra"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Conservação do Prédio — Distribuição por Escola</div>
+        <table class="data-table">
+          <thead><tr><th>Escola</th><th>Ótimo</th><th>Bom</th><th>Regular/Ruim</th><th>Aprovação</th></tr></thead>
+          <tbody>
+            <tr><td>Laodiceia</td><td>48</td><td>16</td><td>1</td><td><span class="badge badge-green">98%</span></td></tr>
+            <tr><td>Odette Ranzani</td><td>65</td><td>42</td><td>3</td><td><span class="badge badge-green">97%</span></td></tr>
+            <tr><td>João Solimeo</td><td>35</td><td>26</td><td>4</td><td><span class="badge badge-green">94%</span></td></tr>
+            <tr><td>Consolata</td><td>13</td><td>11</td><td>2</td><td><span class="badge badge-blue">92%</span></td></tr>
+            <tr><td>José Sabbag</td><td>20</td><td>38</td><td>5</td><td><span class="badge badge-blue">92%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Avaliação Média por Espaço (todas as escolas)</div>
+        <div class="prog-list" style="margin-top:8px">
+          <div class="prog-item"><div class="prog-header"><span class="prog-label">Refeitório</span><span class="prog-pct">96%</span></div><div class="prog-bar"><div class="prog-fill green" style="width:96%"></div></div></div>
+          <div class="prog-item"><div class="prog-header"><span class="prog-label">Sala de Leitura</span><span class="prog-pct">96%</span></div><div class="prog-bar"><div class="prog-fill green" style="width:96%"></div></div></div>
+          <div class="prog-item"><div class="prog-header"><span class="prog-label">Sala de Informática</span><span class="prog-pct">96%</span></div><div class="prog-bar"><div class="prog-fill green" style="width:96%"></div></div></div>
+          <div class="prog-item"><div class="prog-header"><span class="prog-label">Banheiros</span><span class="prog-pct">96%</span></div><div class="prog-bar"><div class="prog-fill green" style="width:96%"></div></div></div>
+          <div class="prog-item"><div class="prog-header"><span class="prog-label">Sala de Aula</span><span class="prog-pct">93%</span></div><div class="prog-bar"><div class="prog-fill" style="width:93%"></div></div></div>
+          <div class="prog-item"><div class="prog-header"><span class="prog-label">Conservação do Prédio</span><span class="prog-pct">95%</span></div><div class="prog-bar"><div class="prog-fill" style="width:95%"></div></div></div>
+          <div class="prog-item"><div class="prog-header"><span class="prog-label">Área Esportiva</span><span class="prog-pct">92%</span></div><div class="prog-bar"><div class="prog-fill orange" style="width:92%"></div></div></div>
+          <div class="prog-item"><div class="prog-header"><span class="prog-label">Área Recreativa</span><span class="prog-pct">90%</span></div><div class="prog-bar"><div class="prog-fill orange" style="width:90%"></div></div></div>
+        </div>
+        <div class="insight">
+          <div class="insight-label">Nota Metodológica</div>
+          <p>Percentual calculado sobre respondentes com avaliação válida (excluindo "Não Sei" e "Não Tem"). As áreas esportiva e recreativa concentram os índices mais baixos, sendo também os espaços com maior proporção de respostas "Não Sei" — sinalizando possível subutilização ou desconhecimento dos espaços.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SEÇÃO 4: ENSINO ===================== -->
+<div id="ensino" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Eixo 4</div>
+      <h2>Percepção do Ensino e Avaliação dos Profissionais</h2>
+      <p>Como as famílias avaliam a qualidade do ensino municipal e o trabalho de professores, funcionários e gestores.</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:32px">
+      <div class="card metric">
+        <div class="num green">97%</div>
+        <div class="label">Aprovam professores</div>
+        <div class="sublabel">Bom ou Excelente</div>
+      </div>
+      <div class="card metric">
+        <div class="num">64%</div>
+        <div class="label">Excelente para professores</div>
+        <div class="sublabel">209 de 329</div>
+      </div>
+      <div class="card metric">
+        <div class="num accent">97%</div>
+        <div class="label">Aprovam funcionários</div>
+        <div class="sublabel">Bom ou Excelente</div>
+      </div>
+      <div class="card metric">
+        <div class="num">97%</div>
+        <div class="label">Aprovam a gestão</div>
+        <div class="sublabel">Bom ou Excelente</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Percepção do Ensino Municipal</div>
+        <div class="chart-wrap">
+          <canvas id="chartEnsino"></canvas>
+        </div>
+        <div class="alert">
+          <div class="alert-label">Destaque</div>
+          <p>55% classificam o ensino municipal como Excelente e 41% como Bom. Apenas 4% optaram por Regular — e nenhum respondente marcou Ruim ou Péssimo.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Avaliação Comparativa dos Profissionais</div>
+        <div class="chart-wrap">
+          <canvas id="chartProfissionais"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Avaliação de Professores por Escola</div>
+        <table class="data-table">
+          <thead><tr><th>Escola</th><th>Excelente</th><th>Bom</th><th>Regular</th><th>% Positivo</th></tr></thead>
+          <tbody>
+            <tr><td>Laodiceia</td><td>50</td><td>14</td><td>1</td><td><span class="badge badge-green">98%</span></td></tr>
+            <tr><td>Odette Ranzani</td><td>76</td><td>30</td><td>4</td><td><span class="badge badge-green">96%</span></td></tr>
+            <tr><td>João Solimeo</td><td>37</td><td>25</td><td>3</td><td><span class="badge badge-green">95%</span></td></tr>
+            <tr><td>José Sabbag</td><td>32</td><td>29</td><td>2</td><td><span class="badge badge-green">97%</span></td></tr>
+            <tr><td>Consolata</td><td>14</td><td>11</td><td>1</td><td><span class="badge badge-green">96%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Percepção do Ensino por Escola</div>
+        <div class="chart-wrap">
+          <canvas id="chartEnsinoEscola"></canvas>
+        </div>
+      </div>
+
+      <!-- Dificuldades -->
+      <div class="card full-span">
+        <div class="card-title">Maiores Dificuldades Percebidas pelas Famílias</div>
+        <div class="chart-wrap-lg">
+          <canvas id="chartDificuldades"></canvas>
+        </div>
+        <div class="warning">
+          <div class="warning-label">Ponto de Atenção</div>
+          <p>"Atividades extras" lidera com 105 citações (32% dos respondentes) — sinal de que as famílias desejam mais oferta extracurricular nas escolas. "Material didático" aparece em 2º lugar (67 citações), seguido por "Transporte" (55). A demanda por inclusão de alunos com deficiência (47 citações) e por melhor comunicação escola-família (48) também são relevantes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SEÇÃO 5: PARTICIPAÇÃO ===================== -->
+<div id="participacao" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Eixo 5</div>
+      <h2>Participação das Famílias</h2>
+      <p>Frequência de participação em reuniões de pais e demais atividades escolares.</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:32px">
+      <div class="card metric">
+        <div class="num green">78%</div>
+        <div class="label">Participam sempre das reuniões</div>
+        <div class="sublabel">255 de 329</div>
+      </div>
+      <div class="card metric">
+        <div class="num">94%</div>
+        <div class="label">Engajamento geral</div>
+        <div class="sublabel">Sempre + Frequentemente</div>
+      </div>
+      <div class="card metric">
+        <div class="num accent">6%</div>
+        <div class="label">Raramente ou nunca</div>
+        <div class="sublabel">23 respondentes</div>
+      </div>
+      <div class="card metric">
+        <div class="num">0,6%</div>
+        <div class="label">Nunca participaram</div>
+        <div class="sublabel">2 respondentes</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Frequência nas Reuniões de Pais</div>
+        <div class="chart-wrap">
+          <canvas id="chartReunioes"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Frequência em Demais Atividades Escolares</div>
+        <div class="chart-wrap">
+          <canvas id="chartAtividades"></canvas>
+        </div>
+        <div class="alert">
+          <div class="alert-label">Destaque Positivo</div>
+          <p>O engajamento familiar em Duartina é notavelmente alto: 78% participam SEMPRE das reuniões de pais, e apenas 2 respondentes (0,6%) declararam nunca ter participado. Esse capital social é um ativo estratégico para o PME.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SEÇÃO 6: INSIGHTS ===================== -->
+<div id="insights" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Síntese Analítica</div>
+      <h2>Insights e Conclusões Estratégicas</h2>
+      <p>Leitura integrada dos dados para subsidiar metas e diretrizes do Plano Municipal de Educação.</p>
+    </div>
+
+    <!-- Radar geral -->
+    <div class="card" style="margin-bottom:28px">
+      <div class="card-title">Índice de Satisfação Consolidado por Dimensão (média geral)</div>
+      <div class="chart-wrap-lg">
+        <canvas id="chartRadar"></canvas>
+      </div>
+    </div>
+
+    <!-- Tabela resumo -->
+    <div class="card" style="margin-bottom:28px">
+      <div class="card-title">Painel Geral de Indicadores por Escola</div>
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Escola</th>
+              <th>Resp.</th>
+              <th>Merenda (%+)</th>
+              <th>Conservação (%+)</th>
+              <th>Professores (%+)</th>
+              <th>Funcionários (%+)</th>
+              <th>Gestão (%+)</th>
+              <th>Ensino Excelente</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Laodiceia</strong></td>
+              <td>65</td>
+              <td><span class="badge badge-green">95%</span></td>
+              <td><span class="badge badge-green">98%</span></td>
+              <td><span class="badge badge-green">98%</span></td>
+              <td><span class="badge badge-green">97%</span></td>
+              <td><span class="badge badge-green">97%</span></td>
+              <td><span class="badge badge-green">62%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Odette Ranzani</strong></td>
+              <td>110</td>
+              <td><span class="badge badge-blue">87%</span></td>
+              <td><span class="badge badge-green">97%</span></td>
+              <td><span class="badge badge-green">96%</span></td>
+              <td><span class="badge badge-blue">96%</span></td>
+              <td><span class="badge badge-blue">96%</span></td>
+              <td><span class="badge badge-green">65%</span></td>
+            </tr>
+            <tr>
+              <td><strong>João Solimeo</strong></td>
+              <td>65</td>
+              <td><span class="badge badge-blue">88%</span></td>
+              <td><span class="badge badge-green">94%</span></td>
+              <td><span class="badge badge-green">95%</span></td>
+              <td><span class="badge badge-blue">95%</span></td>
+              <td><span class="badge badge-blue">95%</span></td>
+              <td><span class="badge badge-blue">45%</span></td>
+            </tr>
+            <tr>
+              <td><strong>José Sabbag</strong></td>
+              <td>63</td>
+              <td><span class="badge badge-blue">89%</span></td>
+              <td><span class="badge badge-blue">92%</span></td>
+              <td><span class="badge badge-green">97%</span></td>
+              <td><span class="badge badge-blue">95%</span></td>
+              <td><span class="badge badge-blue">94%</span></td>
+              <td><span class="badge badge-blue">49%</span></td>
+            </tr>
+            <tr>
+              <td><strong>Consolata</strong></td>
+              <td>26</td>
+              <td><span class="badge badge-yellow">85%</span></td>
+              <td><span class="badge badge-blue">92%</span></td>
+              <td><span class="badge badge-green">96%</span></td>
+              <td><span class="badge badge-blue">96%</span></td>
+              <td><span class="badge badge-blue">96%</span></td>
+              <td><span class="badge badge-yellow">35%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Insights individuais -->
+    <div class="grid-2">
+      <div>
+        <div class="alert">
+          <div class="alert-label">🏆 Força 1 — Professores como pilar da confiança</div>
+          <p>A avaliação dos professores é o indicador mais positivo da pesquisa: 64% classificam como Excelente e 33% como Bom, totalizando 97% de aprovação. Isso é transversal a todas as cinco escolas e reflete um capital humano docente reconhecido e valorizado pelas famílias. A Laodiceia tem o maior índice de "Excelente" proporcional (77%).</p>
+        </div>
+        <div class="alert" style="margin-top:16px">
+          <div class="alert-label">🏆 Força 2 — Engajamento familiar exemplar</div>
+          <p>78% dos responsáveis participam SEMPRE das reuniões de pais, índice muito acima da média nacional. Esse vínculo escola-família é um ativo estratégico que o PME deve fomentar e institucionalizar por meio de programas de gestão participativa.</p>
+        </div>
+        <div class="alert" style="margin-top:16px">
+          <div class="alert-label">🏆 Força 3 — Infraestrutura bem avaliada</div>
+          <p>A média de aprovação de espaços físicos supera 90% em praticamente todos os itens avaliados. O refeitório e as salas de aula são os pontos de maior consenso positivo. A Laodiceia e a Odette Ranzani lideram na percepção geral de qualidade física.</p>
+        </div>
+      </div>
+      <div>
+        <div class="warning">
+          <div class="warning-label">⚠️ Fragilidade 1 — Demanda reprimida por atividades extracurriculares</div>
+          <p>"Atividades extras" é a dificuldade mais citada (105 menções, 32% dos respondentes). Isso indica que as famílias percebem a escola como um espaço que poderia oferecer mais além do currículo regular — esportes, artes, reforço, projetos. Esta é uma janela de política pública clara para o PME.</p>
+        </div>
+        <div class="warning" style="margin-top:16px">
+          <div class="warning-label">⚠️ Fragilidade 2 — Transporte escolar como gargalo</div>
+          <p>Transporte aparece como 3ª maior dificuldade (55 menções) e 23% das famílias não possuem veículo. Com 11% dos respondentes residindo em zona rural, o transporte escolar é um fator crítico de equidade de acesso — e potencial barreira à permanência escolar.</p>
+        </div>
+        <div class="warning" style="margin-top:16px">
+          <div class="warning-label">⚠️ Fragilidade 3 — Inclusão e comunicação como lacunas percebidas</div>
+          <p>Inclusão de alunos com deficiência (47 citações) e comunicação escola-família (48 citações) aparecem como desafios percebidos pelas famílias. São demandas que se alinham com o diagnóstico institucional do levantamento por escola, reforçando a coerência entre as fontes de dados.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conclusão final -->
+    <div class="conclusion-block">
+      <h3>Síntese para o PME</h3>
+      <p>A pesquisa socioeconômica confirma e enriquece o diagnóstico institucional das escolas. As famílias de Duartina demonstram alto grau de satisfação com os profissionais e com a estrutura física das escolas — uma base sólida de legitimidade para a rede municipal. O CEMEI Laodiceia Cardozo Pereira se destaca como a unidade com os melhores índices em quase todas as dimensões avaliadas, podendo ser referência de boas práticas para as demais.</p>
+      <p>Por outro lado, a pesquisa revela, pela voz das próprias famílias, três demandas concretas que devem ser incorporadas como metas do PME: (1) ampliação e qualificação das atividades extracurriculares, mencionada por 1 em cada 3 respondentes; (2) fortalecimento do transporte escolar, especialmente para famílias sem veículo e residentes na zona rural; e (3) políticas mais robustas de inclusão educacional e de comunicação sistemática entre escola e família.</p>
+      <p>O perfil socioeconômico revela ainda que 43% das famílias vivem em imóvel alugado ou cedido, 50% têm o Ensino Médio como máxima escolaridade e 13% possuem Ensino Fundamental incompleto — dados que justificam a manutenção e expansão de políticas de EJA no município e a articulação da Secretaria de Educação com os serviços de assistência social. A escola pública de Duartina, como mostram os dados, não é apenas um lugar de aprendizagem: é uma das principais redes de suporte das famílias mais vulneráveis do município.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  PME Duartina/SP · Pesquisa Socioeconômica com Famílias Escolares · 329 respondentes · 5 unidades de ensino · 2026
+</footer>
+
+<script>
+// ============ NAVIGATION ============
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ============ CHART DEFAULTS ============
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.plugins.legend.labels.boxWidth = 14;
+Chart.defaults.plugins.legend.labels.padding = 16;
+
+const COLORS = {
+  navy: '#0d1b2a',
+  blue: '#1b4f72',
+  mid: '#2e86ab',
+  teal: '#1abc9c',
+  green: '#27ae60',
+  orange: '#e67e22',
+  red: '#c0392b',
+  accent: '#f0c040',
+  purple: '#8e44ad',
+  pink: '#e91e8c',
+};
+
+const schoolColors = ['#2e86ab','#27ae60','#e67e22','#8e44ad','#e91e8c'];
+
+// ============ CHART: ESCOLARIDADE ============
+new Chart(document.getElementById('chartEscolaridade'), {
+  type: 'bar',
+  data: {
+    labels: ['Méd. Completo','Superior Compl.','Pós-Graduação','Fund. Incompl.','Méd. Incompl.','Fund. Completo','Superior Incompl.'],
+    datasets: [{
+      data: [164, 51, 31, 29, 26, 14, 11],
+      backgroundColor: ['#1b4f72','#2e86ab','#27ae60','#e67e22','#c0392b','#8e44ad','#f0c040'],
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: '#f0f0f0' }, ticks: { font: { size: 11 } } },
+      y: { ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ============ CHART: MORADIA ============
+new Chart(document.getElementById('chartMoradia'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Alugada (43%)','Própria Quitada (25%)','Própria Financ. (19%)','Cedida (8%)','N/A (4%)'],
+    datasets: [{
+      data: [142, 82, 64, 27, 14],
+      backgroundColor: ['#e67e22','#27ae60','#2e86ab','#8e44ad','#bdc3c7'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ============ CHART: INTERNET ============
+new Chart(document.getElementById('chartInternet'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Banda Larga WiFi (92%)','Apenas Celular (5%)','Sem Acesso (2%)'],
+    datasets: [{
+      data: [304, 17, 6],
+      backgroundColor: ['#27ae60','#e67e22','#c0392b'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }
+  }
+});
+
+// ============ CHART: VEICULOS ============
+new Chart(document.getElementById('chartVeiculos'), {
+  type: 'bar',
+  data: {
+    labels: ['1 Carro','Não Temos','2+ Veículos','Carro + Moto','1 Moto'],
+    datasets: [{
+      data: [176, 75, 34, 28, 6],
+      backgroundColor: ['#2e86ab','#c0392b','#27ae60','#e67e22','#8e44ad'],
+      borderRadius: 8,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: '#f5f5f5' }, ticks: { font: { size: 11 } } },
+      x: { ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ============ CHART: ESCOLAS ============
+new Chart(document.getElementById('chartEscolas'), {
+  type: 'bar',
+  data: {
+    labels: ['Odette Ranzani','Laodiceia','João Solimeo','José Sabbag','Consolata'],
+    datasets: [{
+      label: 'Respondentes',
+      data: [110, 65, 65, 63, 26],
+      backgroundColor: schoolColors,
+      borderRadius: 8,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: '#f5f5f5' }, ticks: { font: { size: 12 } } },
+      x: { ticks: { font: { size: 12 } } }
+    }
+  }
+});
+
+// ============ CHART: MERENDA ============
+new Chart(document.getElementById('chartMerenda'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Satisfeito (53%)','Muito Satisfeito (36%)','Neutro (9%)','Insatisfeito (2%)'],
+    datasets: [{
+      data: [175, 118, 30, 6],
+      backgroundColor: ['#2e86ab','#27ae60','#bdc3c7','#c0392b'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }
+  }
+});
+
+// ============ CHART: INFRA RADAR-STYLE (grouped bar) ============
+new Chart(document.getElementById('chartInfra'), {
+  type: 'bar',
+  data: {
+    labels: ['Conservação','Sala de Aula','Refeitório','Banheiros','Área Esportiva','Área Recreativa','Sala Info.','Sala Leitura'],
+    datasets: [
+      { label: 'Consolata', data: [92,88,96,100,80,82,92,87], backgroundColor: schoolColors[0], borderRadius: 4 },
+      { label: 'João Solimeo', data: [94,95,89,97,87,89,97,95], backgroundColor: schoolColors[1], borderRadius: 4 },
+      { label: 'José Sabbag', data: [92,87,97,90,88,92,97,100], backgroundColor: schoolColors[2], borderRadius: 4 },
+      { label: 'Laodiceia', data: [98,97,100,98,95,100,100,100], backgroundColor: schoolColors[3], borderRadius: 4 },
+      { label: 'Odette Ranzani', data: [97,97,98,95,93,89,96,96], backgroundColor: schoolColors[4], borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y: { min: 70, max: 105, grid: { color: '#f5f5f5' }, ticks: { callback: v => v+'%', font: { size: 11 } } },
+      x: { ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ============ CHART: ENSINO ============
+new Chart(document.getElementById('chartEnsino'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Excelente (55%)','Bom (41%)','Regular (4%)'],
+    datasets: [{
+      data: [181, 135, 13],
+      backgroundColor: ['#27ae60','#2e86ab','#e67e22'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 12 } } } }
+  }
+});
+
+// ============ CHART: PROFISSIONAIS ============
+new Chart(document.getElementById('chartProfissionais'), {
+  type: 'bar',
+  data: {
+    labels: ['Excelente','Bom','Regular'],
+    datasets: [
+      { label: 'Professores', data: [209, 109, 11], backgroundColor: '#2e86ab', borderRadius: 6 },
+      { label: 'Funcionários', data: [161, 146, 22], backgroundColor: '#27ae60', borderRadius: 6 },
+      { label: 'Gestão', data: [157, 161, 11], backgroundColor: '#e67e22', borderRadius: 6 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y: { grid: { color: '#f5f5f5' }, ticks: { font: { size: 11 } } },
+      x: { ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ============ CHART: ENSINO POR ESCOLA ============
+new Chart(document.getElementById('chartEnsinoEscola'), {
+  type: 'bar',
+  data: {
+    labels: ['Consolata','João Solimeo','José Sabbag','Laodiceia','Odette Ranzani'],
+    datasets: [
+      { label: 'Excelente', data: [9,29,31,40,72], backgroundColor: '#27ae60', borderRadius: 4 },
+      { label: 'Bom', data: [15,33,27,25,35], backgroundColor: '#2e86ab', borderRadius: 4 },
+      { label: 'Regular', data: [2,3,5,0,3], backgroundColor: '#e67e22', borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { stacked: true, ticks: { font: { size: 11 } } },
+      y: { stacked: true, grid: { color: '#f5f5f5' }, ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ============ CHART: DIFICULDADES ============
+new Chart(document.getElementById('chartDificuldades'), {
+  type: 'bar',
+  data: {
+    labels: ['Atividades Extras','Material Didático','Transporte','Comunic. Escola-Família','Inclusão Def.','Preparo Profissionais','Infraestrutura','Merenda','Professores'],
+    datasets: [{
+      data: [105, 67, 55, 48, 47, 42, 29, 23, 21],
+      backgroundColor: ['#c0392b','#e67e22','#e67e22','#f0c040','#f0c040','#2e86ab','#2e86ab','#2e86ab','#27ae60'],
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: '#f5f5f5' }, ticks: { font: { size: 11 } } },
+      y: { ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// ============ CHART: REUNIÕES ============
+new Chart(document.getElementById('chartReunioes'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Sempre (78%)','Frequentemente (15%)','Raramente (6%)','Nunca (1%)'],
+    datasets: [{
+      data: [255, 51, 21, 2],
+      backgroundColor: ['#27ae60','#2e86ab','#e67e22','#c0392b'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 12 } } } }
+  }
+});
+
+// ============ CHART: ATIVIDADES ============
+new Chart(document.getElementById('chartAtividades'), {
+  type: 'bar',
+  data: {
+    labels: ['Sempre','Frequentemente','Raramente','Nunca'],
+    datasets: [{
+      data: [200, 75, 48, 6],
+      backgroundColor: ['#27ae60','#2e86ab','#e67e22','#c0392b'],
+      borderRadius: 8,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: '#f5f5f5' }, ticks: { font: { size: 11 } } },
+      x: { ticks: { font: { size: 12 } } }
+    }
+  }
+});
+
+// ============ CHART: RADAR INSIGHTS ============
+new Chart(document.getElementById('chartRadar'), {
+  type: 'radar',
+  data: {
+    labels: ['Merenda','Conservação','Professores','Funcionários','Gestão','Ensino Municipal','Participação Familiar'],
+    datasets: [
+      { label: 'Consolata', data: [85,92,96,96,96,88,94], borderColor: schoolColors[0], backgroundColor: schoolColors[0]+'22', borderWidth: 2, pointRadius: 4 },
+      { label: 'João Solimeo', data: [88,94,95,95,95,89,94], borderColor: schoolColors[1], backgroundColor: schoolColors[1]+'22', borderWidth: 2, pointRadius: 4 },
+      { label: 'José Sabbag', data: [89,92,97,95,94,91,94], borderColor: schoolColors[2], backgroundColor: schoolColors[2]+'22', borderWidth: 2, pointRadius: 4 },
+      { label: 'Laodiceia', data: [95,98,98,97,97,100,94], borderColor: schoolColors[3], backgroundColor: schoolColors[3]+'22', borderWidth: 2, pointRadius: 4 },
+      { label: 'Odette Ranzani', data: [87,97,96,96,96,97,94], borderColor: schoolColors[4], backgroundColor: schoolColors[4]+'22', borderWidth: 2, pointRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      r: {
+        min: 70, max: 105,
+        ticks: { stepSize: 10, font: { size: 10 }, callback: v => v+'%' },
+        grid: { color: '#e8e8e8' },
+        pointLabels: { font: { size: 12, weight: '500' }, color: '#1a2535' }
+      }
+    },
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 12 } } } }
+  }
+});
+</script>
+</body>
+</html>
